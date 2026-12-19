@@ -16,7 +16,7 @@ jobs:
         with:
           gradle-version: 8.9
       - name: Build debug APK
-        run: gradle :app:assembleDebug --stacktrace
+        run: gradle :app:assembleDebug --console=plain
       - name: Unit tests
         run: gradle :app:testDebugUnitTest
       - uses: actions/upload-artifact@v4
