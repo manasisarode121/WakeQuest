@@ -5,3 +5,9 @@ local.properties
 build/
 .gradle/
 .idea/
+.kotlin/
+.cxx/
+captures/
+*.apk
+*.aab
+*.hprof

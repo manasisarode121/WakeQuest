@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+// Signing material is user-controlled and never committed (see .gitignore).
 val keystoreProps = Properties().apply {
     val f = rootProject.file("keystore.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -20,9 +21,10 @@ android {
     defaultConfig {
         applicationId = "com.wakequest.alarm"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 35 // Bump to latest stable when verifying the toolchain.
         versionCode = 1
         versionName = "0.1.0-phase1"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -42,6 +44,7 @@ android {
             isShrinkResources = true
             isDebuggable = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // No debug signing fallback: unsigned output if no keystore.properties exists.
             signingConfigs.findByName("release")?.let { signingConfig = it }
         }
         debug {
@@ -56,7 +59,17 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
-    lint { abortOnError = true; warningsAsErrors = false }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
+    }
+    lint {
+        abortOnError = true
+        warningsAsErrors = false
+        checkReleaseBuilds = true
+        xmlReport = true
+        htmlReport = true
+    }
 }
 
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
@@ -85,3 +98,33 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
 }
+
+// Privacy gate: fails the build if the merged release manifest requests INTERNET or any forbidden permission.
+val forbiddenPermissions = listOf(
+    "INTERNET", "READ_CONTACTS", "WRITE_CONTACTS", "READ_SMS", "SEND_SMS", "RECEIVE_SMS",
+    "READ_CALL_LOG", "WRITE_CALL_LOG", "READ_PHONE_STATE", "ACCESS_FINE_LOCATION",
+    "ACCESS_COARSE_LOCATION", "MANAGE_EXTERNAL_STORAGE", "QUERY_ALL_PACKAGES",
+    "REQUEST_INSTALL_PACKAGES", "SYSTEM_ALERT_WINDOW", "BIND_ACCESSIBILITY_SERVICE",
+    "BIND_DEVICE_ADMIN", "BIND_NOTIFICATION_LISTENER_SERVICE"
+)
+tasks.register("verifyReleaseManifest") {
+    group = "verification"
+    description = "Fails if the merged release manifest declares INTERNET or other forbidden permissions."
+    dependsOn("processReleaseMainManifest")
+    doLast {
+        val intermediates = layout.buildDirectory.get().asFile.resolve("intermediates")
+        val manifests = fileTree(intermediates) {
+            include("**/merged_manifest*/release*/**/AndroidManifest.xml")
+        }.files
+        check(manifests.isNotEmpty()) { "No merged release manifest found under $intermediates; cannot verify." }
+        manifests.forEach { m ->
+            val text = m.readText()
+            val hits = forbiddenPermissions.filter { text.contains("android.permission.$it\"") }
+            check(hits.isEmpty()) { "Forbidden permissions in ${m.path}: $hits" }
+        }
+        println("verifyReleaseManifest: OK (${manifests.size} manifest(s) checked)")
+    }
+}
+
+// The privacy gate is part of `check`, so `./gradlew check` and CI enforce it.
+tasks.named("check") { dependsOn("verifyReleaseManifest") }

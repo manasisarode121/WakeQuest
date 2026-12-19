@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      Phase 1: no permissions declared. Later phases add only what each feature needs
+      (SCHEDULE_EXACT_ALARM/USE_EXACT_ALARM, POST_NOTIFICATIONS, USE_FULL_SCREEN_INTENT,
+      VIBRATE, RECEIVE_BOOT_COMPLETED, WAKE_LOCK, FOREGROUND_SERVICE_*, CAMERA, RECORD_AUDIO,
+      ACTIVITY_RECOGNITION). INTERNET is intentionally never declared. See PERMISSIONS.md.
+    -->
     <application
         android:name=".WakeQuestApp"
         android:allowBackup="false"

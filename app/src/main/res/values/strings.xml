@@ -1,4 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">WakeQuest</string>
+    <!-- Brand name: intentionally not translated (avoids lint MissingTranslation). -->
+    <string name="app_name" translatable="false">WakeQuest</string>
+    <string name="app_subtitle">Wake Up. Stay Awake.</string>
+    <string name="tab_alarm">Alarm</string>
+    <string name="tab_sleep">Sleep</string>
+    <string name="tab_morning">Morning</string>
+    <string name="tab_reports">Reports</string>
+    <string name="tab_settings">Settings</string>
+    <string name="alarms_empty_title">No alarms yet</string>
+    <string name="alarms_empty_body">Alarm creation arrives with the alarm engine (Phase 2).</string>
+    <string name="alarms_count">%1$d alarms saved</string>
+    <string name="coming_phase_sleep">Sleep tracking, sounds and bedtime goals arrive in Phase 6.</string>
+    <string name="coming_phase_morning">Your morning dashboard arrives in Phase 7.</string>
+    <string name="coming_phase_reports">Reports and charts arrive in Phase 7.</string>
+    <string name="not_available_yet">Not available yet</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_amoled">AMOLED black</string>
+    <string name="settings_accent">Accent colour</string>
+    <string name="settings_high_contrast">High contrast</string>
+    <string name="settings_privacy_note">WakeQuest works fully offline. It does not request internet access.</string>
+    <string name="accent_coral">Coral</string>
+    <string name="accent_amber">Amber</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_indigo">Indigo</string>
 </resources>

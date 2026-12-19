@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_subtitle">जागे व्हा. जागे राहा.</string>
+    <string name="tab_alarm">अलार्म</string>
+    <string name="tab_sleep">झोप</string>
+    <string name="tab_morning">सकाळ</string>
+    <string name="tab_reports">अहवाल</string>
+    <string name="tab_settings">सेटिंग्ज</string>
+    <string name="alarms_empty_title">अजून अलार्म नाहीत</string>
+    <string name="alarms_empty_body">अलार्म तयार करणे पुढील टप्प्यात (टप्पा 2) येईल.</string>
+    <string name="alarms_count">%1$d अलार्म जतन केले</string>
+    <string name="coming_phase_sleep">झोप ट्रॅकिंग, ध्वनी आणि झोपेची उद्दिष्टे टप्पा 6 मध्ये येतील.</string>
+    <string name="coming_phase_morning">तुमचा सकाळचा डॅशबोर्ड टप्पा 7 मध्ये येईल.</string>
+    <string name="coming_phase_reports">अहवाल आणि चार्ट टप्पा 7 मध्ये येतील.</string>
+    <string name="not_available_yet">अजून उपलब्ध नाही</string>
+    <string name="settings_appearance">स्वरूप</string>
+    <string name="settings_theme">थीम</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="theme_amoled">AMOLED काळा</string>
+    <string name="settings_accent">अॅक्सेंट रंग</string>
+    <string name="settings_high_contrast">उच्च कॉन्ट्रास्ट</string>
+    <string name="settings_privacy_note">WakeQuest पूर्णपणे ऑफलाइन चालते. ते इंटरनेट परवानगी मागत नाही.</string>
+    <string name="accent_coral">प्रवाळ</string>
+    <string name="accent_amber">अंबर</string>
+    <string name="accent_teal">टील</string>
+    <string name="accent_indigo">नीळ</string>
+</resources>

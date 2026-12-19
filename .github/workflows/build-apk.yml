@@ -1,25 +1,67 @@
-name: Build debug APK
+name: Android CI
+
 on:
-  workflow_dispatch:
+  pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+
+# Least privilege: the workflow only reads the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
+    name: Unit tests, lint, privacy gate, debug APK
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Unit tests
+        run: gradle :app:testDebugUnitTest --console=plain
+
+      - name: Lint
+        run: gradle :app:lintDebug --console=plain
+
+      - name: Privacy gate (merged release manifest)
+        run: gradle :app:verifyReleaseManifest --console=plain
+
       - name: Build debug APK
         run: gradle :app:assembleDebug --console=plain
-      - name: Unit tests
-        run: gradle :app:testDebugUnitTest
-      - uses: actions/upload-artifact@v4
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
         with:
           name: wakequest-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wakequest-reports
+          path: |
+            app/build/reports/tests/
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.xml
+          if-no-files-found: ignore
+          retention-days: 14
